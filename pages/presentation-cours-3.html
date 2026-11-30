@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friction en contexte — Cours 3</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/presentation.css">
+  <link rel="stylesheet" href="../styles/activite-friction.css">
+  <link rel="stylesheet" href="../styles/presentation-cours-3.css">
+  <script src="../js/p5.min.js" defer></script>
+  <script src="../js/matter.min.js" defer></script>
+  <script src="../js/chaine-titre.js" defer></script>
+  <script src="../js/deroulement.js" defer></script>
+  <script src="../js/tissu-pause.js" defer></script>
+  <script src="../js/fin-atelier.js" defer></script>
+  <script src="../js/activite-friction.js" defer></script>
+  <script src="../js/principes-friction.js" defer></script>
+  <script src="../js/presentation-cours-3.js" defer></script>
+</head>
+<body>
+  <main>
+    <div id="canevas"><div id="exemple"></div></div>
+    <nav aria-label="Diapositives">
+      <button id="precedente" aria-label="Diapositive précédente" onclick="changerDiapo(-1)" disabled>←</button>
+      <button id="suivante" aria-label="Diapositive suivante" onclick="changerDiapo(1)">→</button>
+      <button type="button" aria-label="Réinitialiser la diapositive" title="Réinitialiser la diapositive" onclick="reinitialiserDiapo()">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 12.5a6.2 6.2 0 1 1-1.3-6.9l3 3M16.7 2.6v6h-6"/>
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <template id="retour-cours-2">
+    <section class="diapo-illustree">
+      <h2>Retour sur le dernier cours — La friction en design</h2>
+      <div class="texte-diapo">
+        <p>La friction est une résistance dans l’interaction : une attente, un effort ou une contrainte qui modifie notre manière d’agir.</p>
+        <p>Avec <em>Designing Friction</em>, Luna Maurer et Roel Wouters explorent ce que cette résistance peut apporter à l’expérience : engager le corps, susciter des émotions et créer des relations.</p>
+      </div>
+      <figure>
+        <a href="../assets/images/cours-3/emoticons-performance.jpg" target="_blank" rel="noopener" aria-label="Voir l’image en grand">
+          <img src="../assets/images/cours-3/emoticons-performance.jpg" alt="Luna Maurer, le visage recouvert d’un emoji, dans Emoticons Don’t Have Wrinkles.">
+        </a>
+        <figcaption><em>Emoticons Don’t Have Wrinkles</em> — Luna Maurer, G10, 2024. Concept : Luna Maurer et Roel Wouters. <a href="https://vimeo.com/1073615086" target="_blank" rel="noopener">Performance</a> · <a href="https://designingfriction.com/" target="_blank" rel="noopener">Designing Friction</a></figcaption>
+      </figure>
+    </section>
+  </template>
+
+  <template id="principes-friction">
+    <section class="diapo-illustree">
+      <h2>Designing Friction — Les cinq principes</h2>
+      <div class="texte-diapo">
+        <p>Cinq pistes proposées par Luna Maurer et Roel Wouters pour explorer d’autres qualités de l’interaction :</p>
+        <ol>
+          <li>Inconfort — découvrir d’autres manières d’agir.</li>
+          <li>Délai — laisser place à l’attente.</li>
+          <li>Engagement du corps — mobiliser les sens et le mouvement.</li>
+          <li>Non-positif — accueillir le doute et la complexité.</li>
+          <li>Imprévisibilité — sortir des comportements habituels.</li>
+        </ol>
+        <footer><a href="https://designingfriction.com/" target="_blank" rel="noopener">Designing Friction</a> · Principes abordés au cours 2.</footer>
+      </div>
+      <figure>
+        <a href="../assets/images/hearts-from-space.jpg" target="_blank" rel="noopener" aria-label="Voir l’image en grand">
+          <img src="../assets/images/hearts-from-space.jpg" alt="Un trajet dessine un cœur sur la carte de A Heart from Space.">
+        </a>
+        <figcaption><em>A Heart from Space</em> — Jonathan Chomko, 2020. Le déplacement du corps dessine sur la carte. <a href="https://jonathanchomko.com/A-Heart-from-Space" target="_blank" rel="noopener">Source</a></figcaption>
+      </figure>
+    </section>
+  </template>
+
+  <template id="retour-projet">
+    <section class="diapo-illustree">
+      <h2>Retour sur le projet final</h2>
+      <div class="texte-diapo">
+        <p>Élaborer un prototype d’expérience interactive numérique à partir de vos expérimentations en code créatif et d’un principe du design de friction.</p>
+        <ol>
+          <li>Une interaction que l’on peut essayer.</li>
+          <li>Une représentation de l’expérience dans un contexte.</li>
+          <li>Au moins un test avec observations et discussion.</li>
+          <li>Le processus documenté dans le journal et les commits.</li>
+        </ol>
+        <p>Vous pouvez commencer par expérimenter avec le code. L’intention et le contexte se précisent au fil des essais.</p>
+        <footer>Partage des prototypes en classe : 14 décembre · Documentation finale : 21 décembre.</footer>
+      </div>
+      <figure>
+        <a href="../assets/images/cours-3/face-machine-prototype.jpg" target="_blank" rel="noopener" aria-label="Voir l’image en grand">
+          <img src="../assets/images/cours-3/face-machine-prototype.jpg" alt="Collage vidéo de Face Machine : une personne face à un dispositif interactif dans un espace d’exposition.">
+        </a>
+        <figcaption><em>Face Machine V2</em> — Junior Vigneault. Un prototype vidéo pour situer l’interaction dans un contexte. <a href="https://youtu.be/lIee1CQM4x4" target="_blank" rel="noopener">Source</a></figcaption>
+      </figure>
+    </section>
+  </template>
+
+  <template id="friction-contexte">
+    <section class="diapo-illustree">
+      <h2>La friction en contexte</h2>
+      <div class="texte-diapo">
+        <p>Une friction peut enrichir une expérience ou devenir un obstacle. Ses effets dépendent de la situation, des personnes et de ce qu’elles cherchent à faire.</p>
+        <p>Un passage en zigzag peut inciter à ralentir. Il peut aussi compliquer le passage avec un fauteuil roulant, une poussette ou un vélo chargé.</p>
+        <ol>
+          <li>Pour qui et dans quelle situation cette friction a-t-elle du sens ?</li>
+          <li>Qu’apporte-t-elle, et quel effort ou obstacle crée-t-elle ?</li>
+          <li>Peut-on adapter l’interaction ou choisir une autre manière d’agir ?</li>
+        </ol>
+      </div>
+      <figure>
+        <a href="../assets/images/cours-3/chicane-geltow.jpg" target="_blank" rel="noopener" aria-label="Voir l’image en grand">
+          <img src="../assets/images/cours-3/chicane-geltow.jpg" alt="Deux barrières amovibles forment un passage en zigzag sur une voie cyclable à Geltow.">
+        </a>
+        <figcaption>Barrière amovible, Geltow, Allemagne — SupapleX, 2021. CC0. <a href="https://commons.wikimedia.org/wiki/File:Cycle_barrier_removable_total_view.jpg" target="_blank" rel="noopener">Source</a></figcaption>
+      </figure>
+    </section>
+  </template>
+
+  <template id="evaluer-friction">
+    <section>
+      <h2>Évaluer une friction — Pour qui, dans quelle situation ?</h2>
+      <ol>
+        <li><strong>Intention :</strong> quelle expérience ou quelle possibilité cherche-t-on à créer ?</li>
+        <li><strong>Proportion :</strong> l’effort demandé a-t-il du sens dans cette situation ?</li>
+        <li><strong>Autonomie :</strong> la personne comprend-elle ce qui se passe et peut-elle agir autrement ?</li>
+        <li><strong>Accessibilité :</strong> quelles capacités ou quelles conditions le geste suppose-t-il ?</li>
+      </ol>
+      <p>Une friction que l’on imagine positive reste une hypothèse. Ses effets peuvent varier selon les personnes et le contexte.</p>
+      <footer>Pistes de discussion, d’après <a href="https://frictiondesign.substack.com/p/good-vs-bad-friction-in-design-scales" target="_blank" rel="noopener">Good vs bad friction in design</a>.</footer>
+    </section>
+  </template>
+
+  <template id="activite-duo">
+    <section class="diapo-illustree">
+      <h2>Activité 1 — Se passer un objet · 20 minutes</h2>
+      <div class="texte-diapo">
+        <ol>
+          <li>Formez des équipes de deux ou trois et donnez-vous un numéro. Choisissez un petit objet à vous passer.</li>
+          <li>Quand je lance le décompte, essayez de vous passer l’objet le plus de fois possible en 30 secondes. Comptez vos passes.</li>
+          <li>À chaque nouvelle manche, on choisit une règle à respecter. Comptez vos passes en respectant cette règle.</li>
+          <li>Après chaque manche, donnez-moi votre nombre de passes et une observation sur ce qui a changé dans votre façon d’interagir.</li>
+        </ol>
+        <p>Observez ce qui change dans vos gestes, votre rythme et votre façon de vous coordonner.</p>
+      </div>
+      <figure>
+        <a href="../assets/images/cours-3/conditional-design-4-long-lines.jpg" target="_blank" rel="noopener" aria-label="Voir l’image en grand">
+          <img src="../assets/images/cours-3/conditional-design-4-long-lines.jpg" alt="Quatre lignes colorées se partagent une feuille sans se croiser, sur une table à quatre places.">
+        </a>
+        <figcaption><em>4 Long Lines</em> — Conditional Design, 2009. Dessiner ensemble selon des règles communes. <a href="https://conditionaldesign.org/workshops/4-long-lines/" target="_blank" rel="noopener">Source</a></figcaption>
+      </figure>
+    </section>
+  </template>
+
+  <template id="activite-roue">
+    <section class="activite-friction">
+      <h2>Activité 1 — Règles et observations</h2>
+      <div class="atelier-roue">
+        <div class="colonne-roue">
+          <div id="zone-roue" aria-hidden="true"></div>
+          <p id="regle-choisie" aria-live="polite">Sans contrainte</p>
+          <button id="tourner-roue" type="button">Tourner la roue</button>
+          <div class="minuteur">
+            <output id="temps-restant" role="timer" aria-live="off" aria-label="Temps restant">30 s</output>
+          </div>
+        </div>
+        <div class="colonne-notes">
+          <p>Pour chaque équipe : le nombre de passes et une observation.</p>
+          <form id="form-note">
+            <div class="saisie-equipe">
+              <label for="equipe-note">Équipe
+                <input id="equipe-note" type="number" min="1" step="1" value="1" required>
+              </label>
+              <label for="passes-note">Passes
+                <input id="passes-note" type="number" min="0" step="1" required>
+              </label>
+            </div>
+            <label for="phrase-note">Observation</label>
+            <div class="saisie-note">
+              <input id="phrase-note" type="text" maxlength="500" required autocomplete="off">
+              <button type="submit">Ajouter</button>
+            </div>
+          </form>
+          <div id="tableau-notes">
+            <table aria-label="Observations des équipes">
+              <thead><tr><th scope="col">Règle</th><th scope="col">Équipe</th><th scope="col">Passes</th><th scope="col">Observation</th></tr></thead>
+              <tbody id="notes-classe" aria-live="polite"></tbody>
+            </table>
+          </div>
+        </div>
+        <button id="lancer-minuteur" type="button">Go</button>
+        <div class="actions-notes">
+          <button id="exporter-notes" type="button">Télécharger les notes (.json)</button>
+          <button id="effacer-notes" type="button">Effacer les notes locales</button>
+        </div>
+        <small id="etat-notes" role="status"></small>
+      </div>
+    </section>
+  </template>
+
+  <template id="activite-conception">
+    <section class="activite-principes">
+      <h2>Activité 2 — Réinventer une application par la friction</h2>
+      <p>Formez des équipes de deux ou trois. <strong>Deux sujets au choix :</strong></p>
+      <ul>
+        <li>Une application de streaming musical.</li>
+        <li>Une application de rencontres (dating).</li>
+      </ul>
+      <p>Vous pouvez réinventer entièrement son fonctionnement.</p>
+      <p><strong>Étapes :</strong></p>
+      <ol>
+        <li>Listez ce que vous aimez et ce qui vous dérange dans ces applications.</li>
+        <li>Choisissez un point de la liste et imaginez une friction à partir d’un des cinq principes.</li>
+        <li>Faites un brainstorm sur le poster pour expliquer ensuite votre idée au groupe.</li>
+      </ol>
+      <p>Vous avez 20 minutes. Ensuite, prenez cinq minutes par équipe pour présenter votre concept, son fonctionnement et ce qu’il changerait pour les personnes qui l’utilisent.</p>
+    </section>
+  </template>
+
+  <template id="activite-rappel">
+    <section class="diapo-illustree rappel-atelier">
+      <h2>À vous — 20 minutes pour imaginer le concept</h2>
+      <div class="texte-diapo">
+        <p><strong>Streaming musical ou rencontres (dating).</strong><br>Vous pouvez tout réinventer.</p>
+        <ol>
+          <li>Listez ce que vous aimez ou ce qui vous dérange.</li>
+          <li>Choisissez un point et un principe de friction.</li>
+          <li>Faites un brainstorm sur le poster pour expliquer ensuite votre idée au groupe.</li>
+        </ol>
+        <p>Puis, cinq minutes par équipe : le concept, comment il fonctionne et ce qu’il change dans l’expérience.</p>
+      </div>
+      <div class="minuteur">
+        <output id="temps-atelier" role="timer" aria-live="off" aria-label="Temps restant pour l’activité">20:00</output>
+        <button id="lancer-atelier" type="button">Go</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="partage-concepts">
+    <section>
+      <h2>Partage des concepts · 5 minutes par équipe</h2>
+      <p>Prenez cinq minutes par équipe pour nous expliquer votre idée à partir de votre poster.</p>
+      <ol>
+        <li><strong>Le concept :</strong> quelle application réinventez-vous et quel principe de friction explorez-vous ?</li>
+        <li><strong>Le fonctionnement :</strong> expliquez ce que fait la personne et comment l’application répond.</li>
+        <li><strong>L’expérience :</strong> expliquez les effets recherchés et les difficultés possibles pour la personne.</li>
+      </ol>
+      <p>On en discute ensemble. Gardez une idée ou une question utile pour votre propre projet.</p>
+    </section>
+  </template>
+
+  <template id="atelier-code">
+    <section>
+      <h2>Atelier — Délais et répétitions</h2>
+      <p><a href="../assets/documents/zip/cours_3.zip" download>Télécharger le ZIP du cours 3</a></p>
+    </section>
+  </template>
+
+  <template id="journal-images">
+    <section>
+      <h2>Markdown — Les bases</h2>
+      <p>Dans votre fichier <code>journal.md</code> :</p>
+      <ul>
+        <li><code># Titre</code> → un titre principal.</li>
+        <li><code>## Sous-titre</code> → une section.</li>
+        <li><code>**texte**</code> → du gras · <code>*texte*</code> → de l’italique.</li>
+        <li><code>- Une idée</code> → un élément de liste.</li>
+        <li><code>[Nom du lien](https://exemple.com)</code> → un lien.</li>
+        <li><code>![Description](images/essai.png)</code> → une image.</li>
+      </ul>
+      <p>Laissez une ligne vide entre deux paragraphes. Le chemin d’une image part du dossier où se trouve le journal.</p>
+      <p>Dans VS Code, ouvrez l’aperçu Markdown pour voir le résultat.</p>
+      <footer><a href="https://docs.github.com/fr/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" rel="noopener">Guide Markdown — GitHub</a></footer>
+    </section>
+  </template>
+
+  <template id="exploration-rencontres">
+    <section>
+      <h2>Projet et rencontres individuelles · 60 minutes</h2>
+      <p>Reprenez un sketch ou commencez autre chose. Choisissez une interaction simple et quelques paramètres à faire varier.</p>
+      <p>Pendant que vous travaillez, je prends quelques minutes avec chacun pour discuter de :</p>
+      <ol>
+        <li>L’entrée et la réponse du système à explorer.</li>
+        <li>La technologie envisagée et l’aide nécessaire.</li>
+        <li>Un principe de friction parmi les cinq vus en classe.</li>
+        <li>Le premier essai à réaliser et une portée réaliste pour la remise.</li>
+      </ol>
+      <p>Le contexte peut se préciser plus tard. Partez du code et notez ce que vos essais vous donnent envie d’explorer.</p>
+    </section>
+  </template>
+
+</body>
+</html>

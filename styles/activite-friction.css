@@ -1,0 +1,190 @@
+#exemple .atelier-roue {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 0 30px;
+  margin-top: 15px;
+  min-height: 0;
+  flex: 1;
+  padding-bottom: 15px;
+}
+
+#exemple .colonne-roue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  text-align: center;
+}
+
+#exemple .colonne-roue .minuteur {
+  flex: 1;
+  margin: 0;
+}
+
+#zone-roue {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 8px;
+  cursor: pointer;
+}
+
+#exemple .activite-friction button, #exemple .minuteur button {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  padding: 4px 8px;
+  color: black;
+  background: white;
+  border: 1px solid black;
+  font-size: 16px;
+}
+
+#exemple .activite-friction button:disabled, #exemple .minuteur button:disabled {
+  color: #888;
+  border-color: #888;
+  cursor: default;
+}
+
+#exemple .activite-friction p {
+  margin: 0 0 10px;
+}
+
+#exemple #regle-choisie {
+  min-height: 54px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.colonne-notes {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.activite-friction label, .activite-friction input, .activite-friction select {
+  font: inherit;
+  font-size: 16px;
+}
+
+.saisie-note {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.saisie-note input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid black;
+}
+
+.saisie-equipe {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.saisie-equipe label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.saisie-equipe input, .saisie-equipe select {
+  padding: 4px;
+  border: 1px solid black;
+  background: white;
+}
+
+#equipe-note, #passes-note {
+  width: 4em;
+}
+
+#tableau-notes {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 12px 0;
+}
+
+#tableau-notes table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#tableau-notes th, #tableau-notes td {
+  padding: 6px;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+  vertical-align: top;
+}
+
+#tableau-notes th {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom-color: black;
+}
+
+#tableau-notes th:nth-child(1) { width: 26%; }
+#tableau-notes th:nth-child(2) { width: 18%; }
+#tableau-notes th:nth-child(3) { width: 12%; }
+
+.activite-friction small {
+  display: block;
+  font-size: 12px;
+}
+
+#etat-notes {
+  grid-column: 2;
+  margin-top: 6px;
+}
+
+.actions-notes {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+}
+
+#exemple .actions-notes button {
+  font-size: 11px;
+  padding: 2px 4px;
+}
+
+.minuteur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+#temps-restant, #temps-atelier {
+  font-size: 64px;
+  line-height: 1;
+}
+
+#etat-notes:empty {
+  display: none;
+}
+
+.rappel-atelier .minuteur {
+  margin: 0;
+}
+
+#lancer-atelier {
+  pointer-events: auto;
+}
+
+#lancer-minuteur {
+  justify-self: center;
+  align-self: center;
+}
