@@ -11,20 +11,34 @@
 let font;
 let points;
 
-// function setup() {
-//   createCanvas(640, 640);
-// }
+let ellipseSize;
 
-// function draw() {
-//   background(255, 0, 0);
+async function setup() {
+ createCanvas(640, 640).addClass("liquide");
+ 
+   font = await loadFont("./assets/fonts/JacquardaBastarda9-Regular.ttf");
 
-//   textFont("Jacquarda Bastarda 9");
-//   textSize(100);
-//   textAlign(CENTER, CENTER);
-//   fill(0);
+  textSize(100);
+  textFont("Jacquarda Bastarda 9");
+  textAlign(CENTER, CENTER);
+  fill(0);
+   points = font.textToPoints('Hello World', width/2, height/2, {sampleFactor:0.1});
+   console.log(points)
+};
 
-//   text("Hello World", width / 2, height / 2);
-// }
+function draw() {
+
+clear();
+//  text("Hello World", width / 2, height / 2);
+
+for (let p of points){
+  let d = dist(mouseX, mouseY, p.x,p.y);
+  ellipseSize = map(d,0,100, 3, 10);
+  ellipse(p.x, p.y, ellipseSize);
+};
+
+};
+
 
 
 
@@ -41,29 +55,29 @@ let points;
 
 
 // VERSION TEXT TO POINTS
-let ellipseSize;
-async function setup() {
-  // createCanvas(640, 640).addClass("liquide");
-   createCanvas(640, 640)
+// let ellipseSize;
+// async function setup() {
+//   // createCanvas(640, 640).addClass("liquide");
+//    createCanvas(640, 640)
 
-  // En p5.js 2, await attend que la police soit chargée avant de continuer.
-  font = await loadFont("./assets/fonts/JacquardaBastarda9-Regular.ttf");
-  textSize(100);
-  textAlign(CENTER, CENTER);
-  points = font.textToPoints("hello world", width / 2, height / 2, {
-    sampleFactor: 0.2
-  });
-}
+//   // En p5.js 2, await attend que la police soit chargée avant de continuer.
+//   font = await loadFont("./assets/fonts/JacquardaBastarda9-Regular.ttf");
+//   textSize(100);
+//   textAlign(CENTER, CENTER);
+//   points = font.textToPoints("hello world", width / 2, height / 2, {
+//     sampleFactor: 0.2
+//   });
+// }
 
-function draw() {
-  // Le fond rouge est dans le HTML pour que le filtre ne fusionne que les points.
-  // clear();
-  background(255,0,0)
-  noStroke();
-  fill(0, 0, 255);
-  for (let p of points) {
-    let d = dist(mouseX, mouseY, p.x, p.y);
-    ellipseSize = map(d, 0, 100, 20, 3, true);
-    ellipse(p.x, p.y, ellipseSize);
-  }
-}
+// function draw() {
+//   // Le fond rouge est dans le HTML pour que le filtre ne fusionne que les points.
+//   // clear();
+//   background(255,0,0)
+//   noStroke();
+//   fill(0, 0, 255);
+//   for (let p of points) {
+//     let d = dist(mouseX, mouseY, p.x, p.y);
+//     ellipseSize = map(d, 0, 100, 20, 3, true);
+//     ellipse(p.x, p.y, ellipseSize);
+//   }
+// }
