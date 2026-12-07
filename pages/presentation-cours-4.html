@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tester une interaction — Cours 4</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/presentation.css">
+  <script src="../js/p5.min.js" defer></script>
+  <script src="../js/matter.min.js" defer></script>
+  <script src="../js/chaine-titre.js" defer></script>
+  <script src="../js/deroulement.js" defer></script>
+  <script src="../js/tissu-pause.js" defer></script>
+  <script src="../js/fin-atelier.js" defer></script>
+  <script src="../js/marked.umd.js" defer></script>
+  <style>
+    #exemple section { padding-bottom: 1.3rem }
+    #exemple p, #exemple li { max-width: 72ch; line-height: 1.35 }
+    #exemple footer { position: static; margin-top: auto; padding-top: 12px; text-align: left }
+    #exemple .atelier-md { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto minmax(185px,1fr) auto; gap: 8px 16px }
+    .atelier-md h2, .atelier-md footer { grid-column: 1/-1 }
+    .atelier-md label, .atelier-md span { font-size: 16px }
+    .atelier-md textarea, #exemple .atelier-md iframe { width:100%; height:100%; box-sizing:border-box; border:1px solid #aaa; min-width:0 }
+    .atelier-md textarea { padding:12px; color:#111; font:15px/1.45 monospace; resize:none }
+    #exemple .atelier-md footer { padding-top:0; font-size:15px }
+    #exemple .test p { margin: 12px 0 0 }
+    #exemple .test ul, #exemple .test ol { margin: 6px 0 0; max-width: 78ch }
+    #exemple .test li + li { margin-top: 6px }
+    #exemple .test blockquote { margin: 15px 0 4px; max-width: 55ch; font-size: 22px; line-height: 1.25; color: #1717cc }
+    #exemple .test footer { line-height: 1.4 }
+    #exemple .essai-clics { display:flex; align-items:center; flex-wrap:wrap; gap:16px }
+    .essai-clics button { width:auto; height:auto; padding:12px 24px; background:blue; color:white }
+    .essai-clics button:active { transform:translateY(2px) }
+    .essai-clics button:focus-visible { outline:2px solid black; outline-offset:3px }
+    @media(max-width:620px) {
+      #exemple .atelier-md { grid-template-columns:1fr; grid-template-rows:auto auto 240px auto 250px auto }
+      .atelier-md textarea { grid-row:3 }
+    }
+  </style>
+  <script src="../js/presentation-cours-4.js" defer></script>
+</head>
+<body>
+  <main>
+    <div id="canevas"><div id="exemple"></div></div>
+    <nav aria-label="Diapositives">
+      <button id="precedente" aria-label="Diapositive précédente" onclick="changerDiapo(-1)" disabled>←</button>
+      <button id="suivante" aria-label="Diapositive suivante" onclick="changerDiapo(1)">→</button>
+      <button type="button" aria-label="Réinitialiser la diapositive" title="Réinitialiser la diapositive" onclick="reinitialiserDiapo()">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 12.5a6.2 6.2 0 1 1-1.3-6.9l3 3M16.7 2.6v6h-6"/>
+        </svg>
+      </button>
+    </nav>
+  </main>
+
+  <template id="typo">
+    <section>
+      <h2>Google Fonts — Du texte aux points</h2>
+      <p>Le lien Google Fonts dans le HTML permet d’utiliser <code>textFont("Jacquarda Bastarda 9")</code> avec <code>text()</code>. Pour obtenir le contour, chargez le fichier .ttf avec <code>await loadFont()</code> dans <code>async function setup()</code>, puis appelez <code>font.textToPoints()</code>. Survolez les lettres.</p>
+      <pre>let d = dist(mouseX, mouseY, p.x, p.y);
+let taille = map(d, 0, 100, 100, 3, true);
+ellipse(p.x, p.y, taille);</pre>
+      <footer style="margin-top:4px"><a href="../assets/documents/zip/cours_3.zip" download>Exercice du cours 3 mis à jour (.zip)</a></footer>
+    </section>
+  </template>
+
+  <template id="guide">
+    <section>
+      <h2>Projet final — 50 % de la session</h2>
+      <p>Programmez une interaction qui explore un principe de friction. Pour qui, dans quelle situation et avec quel effet ?</p>
+      <ul>
+        <li><strong>10 % · Représentation en contexte.</strong> Montrez le geste et sa réponse dans une situation d’usage, par exemple en collage, dessin, scénarimage ou courte vidéo.</li>
+        <li><strong>20 % · Prototype et présentation.</strong> Faites essayer l’interaction et partagez votre démarche.</li>
+        <li><strong>20 % · Processus et bilan réflexif.</strong> Reliez vos décisions aux versions du code dans le journal (MDM). Intégrez au moins un test utilisateur et votre représentation en contexte, en images ou en liens.</li>
+      </ul>
+      <p>Le 21 décembre, remettez deux liens, celui du prototype fonctionnel sur GitHub Pages et celui du dépôt GitHub avec le journal.</p>
+      <footer><a href="projet-final.html" target="_blank" rel="noopener">Consulter le guide du projet ↗</a></footer>
+    </section>
+  </template>
+
+  <template id="markdown">
+    <section class="atelier-md">
+      <h2>Markdown — Modifiez une entrée du journal</h2>
+      <label for="source-md">Markdown</label><span>Aperçu en direct</span>
+      <textarea id="source-md" spellcheck="false">## 23 mars 2024 — Attraper un oiseau
+
+Quand l’oiseau traverse l’écran, j’ai du mal à **garder le clic** sur lui. Je pensais corriger ça. Puis j’ai pris goût à la chasse.
+
+![Un oiseau dans le viseur](../assets/images/mdm-inner-birdsong.jpg)
+
+*Et si l’effort faisait partie du plaisir ?*
+
+- Essayer de figer la vidéo au clic.
+- Comparer les deux gestes.
+
+[Voir Inner Birdsong](https://www.youtube.com/watch?v=4DV1gXv9YZU)</textarea>
+      <iframe title="Aperçu du journal" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+      <footer><code>#</code> titre · <code>##</code> date · <code>**gras**</code> · <code>*italique*</code> · <code>- </code> liste · <code>[lien](URL)</code> · <code>![description](image.jpg)</code><br>Adapté du journal d’<i>Inner Birdsong</i> · <a href="aide-memoire.md" download>Aide-mémoire (.md)</a></footer>
+    </section>
+  </template>
+
+  <template id="calendrier">
+    <section>
+      <h2>14 décembre — Dernier cours</h2>
+      <p>On commencera par un tour de table informel pour voir où chacun·e en est dans son projet.</p>
+      <p>Le reste du cours sera consacré au travail en atelier et aux cliniques techniques.</p>
+    </section>
+  </template>
+
+  <template id="observation">
+    <section class="test">
+      <h2>Pourquoi observer une interaction ?</h2>
+      <p>Vous allez découvrir deux interactions en duo. Même si vous ignorez comment elles fonctionnent, vous pouvez observer ce que votre partenaire essaie, ses surprises et ses hésitations.</p>
+      <blockquote>Essayez le bouton en bas de la diapo. Dites à voix haute ce que vous pensez pendant l’essai.</blockquote>
+      <p><strong>Après l’essai</strong> · Qu’attendiez-vous après le premier clic ? Qu’est-ce qui vous a donné envie de recliquer ou d’attendre ?</p>
+      <p>Deux personnes peuvent cliquer trois fois pour des raisons différentes. L’une pense que le bouton ne fonctionne pas. L’autre veut voir jusqu’où elle peut aller.</p>
+      <p>En reliant les gestes aux paroles, vous pouvez repérer ce qui donne envie de continuer ou ce qui décourage la personne.</p>
+      <footer class="essai-clics">
+        <button type="button">Cliquez ici</button>
+        <output aria-live="polite"></output>
+      </footer>
+    </section>
+  </template>
+
+  <template id="origines">
+    <section class="test">
+      <h2>Penser à voix haute — <i lang="en">Think aloud</i></h2>
+      <p>Cette méthode vient de la psychologie cognitive. On demande à la personne de dire ce qui lui passe par la tête pendant qu’elle agit. On peut alors associer ses mots à un geste précis.</p>
+      <p><strong>La personne qui explore</strong> prend les commandes. Dites ce que vous remarquez, ce que vous essayez de faire et ce qui vous étonne, même si vous n’êtes pas sûr·e de comprendre.</p>
+      <blockquote>« Je pensais que ça allait s’ouvrir… Tiens, ça bouge. Je vais réessayer. »</blockquote>
+      <p><strong>La personne qui observe</strong> prend des notes. Regardez l’écran, écoutez et notez un geste avec les mots prononcés au même moment. Laissez à votre partenaire le temps de chercher.</p>
+      <footer><a href="https://doi.org/10.1037/0033-295X.87.3.215" target="_blank" rel="noopener">Ericsson et Simon, 1980 ↗</a> · <a href="https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/" target="_blank" rel="noopener">Nielsen, 2012 ↗</a></footer>
+    </section>
+  </template>
+
+  <template id="methode">
+    <section class="test">
+      <h2>Quand poser une question ?</h2>
+      <p><strong>Pendant l’essai, écoutez d’abord.</strong> Si la personne décrit déjà ce qu’elle fait, laissez-la continuer. Un silence peut simplement vouloir dire qu’elle réfléchit.</p>
+      <p>Si le silence se prolonge ou si vous perdez le fil, une courte relance suffit.</p>
+      <blockquote>« À quoi tu penses en ce moment ? »<br>« Qu’est-ce que tu essaies de faire ? »</blockquote>
+      <p><strong>Après l’essai, revenez sur un geste que vous avez noté.</strong></p>
+      <blockquote>« J’ai vu que tu as cliqué une deuxième fois. À quoi tu t’attendais à ce moment-là ? »</blockquote>
+      <p>Évitez de suggérer une réponse. « Tu as recliqué parce que ça ne marchait pas ? » donne déjà une explication à la personne. Laissez-la trouver ses propres mots.</p>
+    </section>
+  </template>
+
+  <template id="exemple-test">
+    <section class="test">
+      <h2>Que noter pendant le test ?</h2>
+      <p>Exemple fictif de notes prises pendant un essai d’<i>Inner Birdsong</i>.</p>
+      <p><strong>Pendant l’essai, notez les gestes et les mots de la personne.</strong></p>
+      <ol>
+        <li><strong>Geste observé</strong> · Le curseur passe sur un oiseau. L’image se fige et la musique démarre. La personne déplace le curseur, puis revient vers l’oiseau.</li>
+        <li><strong>Mots exacts</strong> · « Ah, je pensais que la vidéo avait planté… Attends, c’est lui qui écoute ça ? »</li>
+      </ol>
+      <p><strong>Après l’essai, revenez sur ce moment.</strong></p>
+      <blockquote>« Qu’est-ce qui t’a donné envie de revenir sur l’oiseau ? »</blockquote>
+      <p><strong>Mon hypothèse</strong> · La surprise semble l’avoir incitée à refaire le geste pour comprendre le lien entre l’oiseau et la chanson.</p>
+      <p><strong>Prochain essai</strong> · Je vais comparer deux chansons sur la même séquence. Est-ce que le choix musical change ce que la personne imagine de l’oiseau ?</p>
+    </section>
+  </template>
+
+  <template id="duo">
+    <section class="test">
+      <h2>En duo — 20 minutes, deux exemples, deux rôles</h2>
+      <p><strong>2 min · Préparation.</strong> Choisissez qui commence. Préparez de quoi écrire et ouvrez seulement le premier exemple. Vous allez le découvrir ensemble.</p>
+      <p><strong>7 min · La lettre.</strong> A explore à voix haute. B observe et prend des notes.</p>
+      <ul>
+        <li><strong>Jusqu’à 5 min pour explorer.</strong> A lit le texte à l’écran et essaie l’interaction. B observe sans guider et note les gestes et les mots exacts. Au besoin, B demande « À quoi tu penses en ce moment ? »</li>
+        <li><strong>2 min pour échanger.</strong> B peut revenir sur un geste ou une hésitation et noter la réponse. Si l’essai se termine vite, passez directement à la discussion.</li>
+      </ul>
+      <p><strong>7 min · Radio fantôme.</strong> Inversez les rôles. B explore à voix haute. A observe, prend des notes et pose des questions au besoin.</p>
+      <p><strong>4 min · Préparez le retour en groupe.</strong> Chacun·e choisit dans ses notes un geste, une citation et une piste pour modifier l’interaction.</p>
+      <footer><a href="test-a.html" download>1. La lettre (.html)</a> · <a href="test-b.html" download>2. Radio fantôme (.html)</a> — Téléchargez chaque fichier au moment de l’essai et ouvrez-le dans le navigateur.</footer>
+    </section>
+  </template>
+
+  <template id="partage">
+    <section class="test">
+      <h2>Retour en groupe — 10 minutes</h2>
+      <p>Choisissez un moment de l’un des deux essais. Décrivez le geste que vous avez observé et citez les mots de votre partenaire.</p>
+      <blockquote>1. Qu’avez-vous compris en entendant la personne parler que vous n’auriez pas deviné en regardant ses gestes ?</blockquote>
+      <blockquote>2. Quelle friction garderiez-vous, modifieriez-vous ou retireriez-vous dans cet exemple ? Sur quelle observation vous appuyez-vous ?</blockquote>
+      <p><strong>Pour le journal</strong> · « J’ai vu… La personne a dit “…” Ça me fait penser que… Au prochain essai, je testerais… »</p>
+    </section>
+  </template>
+
+  <template id="evaluation">
+    <section>
+      <h2>Évaluation de l’enseignement</h2>
+      <p>Prenez quelques minutes pour remplir individuellement l’évaluation de l’enseignement du cours DES7720.</p>
+      <blockquote><a href="https://evaluation.uqam.ca" target="_blank" rel="noopener">evaluation.uqam.ca ↗</a></blockquote>
+    </section>
+  </template>
+
+  <template id="histoire">
+    <section>
+      <h2>Exercice — Changements d’état</h2>
+      <blockquote><a href="../assets/documents/zip/cours_4.zip" download>Télécharger le gabarit du cours 4 (.zip)</a></blockquote>
+    </section>
+  </template>
+
+  <template id="suite">
+    <section>
+      <h2>Pour le 14 décembre — Tour de table informel</h2>
+      <p>Pour le prochain cours, préparez-vous à nous montrer votre projet tel qu’il est. Parlez-nous du contexte que vous imaginez pour l’interaction et d’une idée que vous explorez ou d’une question que vous vous posez.</p>
+    </section>
+  </template>
+
+  <template id="cliniques">
+    <section>
+      <h2>Cliniques techniques et pauses</h2>
+      <p>Ouvrez votre projet à l’endroit où vous avez besoin d’aide. Montrez le geste, le résultat attendu et ce qui se passe à l’écran.</p>
+      <p>Entre les rencontres, essayez une variante et notez ce qui change. Prenez une pause au besoin.</p>
+    </section>
+  </template>
+</body>
+</html>

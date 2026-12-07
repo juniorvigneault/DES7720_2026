@@ -1,0 +1,177 @@
+[
+  {
+    "id": "3651e5df-1f56-4f10-b628-f5d011b83476",
+    "rule": "Sans contrainte",
+    "text": "-",
+    "team": "1",
+    "passes": 62
+  },
+  {
+    "id": "8b93d888-6184-49a6-8e5a-c63d2608cc26",
+    "rule": "Sans contrainte",
+    "text": "-",
+    "team": "1",
+    "passes": 54
+  },
+  {
+    "id": "19dd8756-5fd5-489f-a234-3a4f9994eb36",
+    "rule": "Sans contrainte",
+    "text": "-",
+    "team": "3",
+    "passes": 82
+  },
+  {
+    "id": "9981d064-da18-485e-8efe-5d724aee43db",
+    "rule": "Sans contrainte",
+    "text": "-",
+    "team": "4",
+    "passes": 42
+  },
+  {
+    "id": "9df349ea-b6f8-47b2-aea2-c2640c3b4640",
+    "rule": "Passez l’objet sans les mains.",
+    "text": "adaptation avec les pieds",
+    "team": "1",
+    "passes": 12
+  },
+  {
+    "id": "3f0acaec-5300-4eae-8716-a6ae665b1b7e",
+    "rule": "Passez l’objet sans les mains.",
+    "text": "Créer un rapprochement physique",
+    "team": "2",
+    "passes": 6
+  },
+  {
+    "id": "754a7c1c-a716-412f-b921-ed7d6ef239d2",
+    "rule": "Passez l’objet sans les mains.",
+    "text": "Rapprochement",
+    "team": "3",
+    "passes": 40
+  },
+  {
+    "id": "8fd4666b-bd3e-484f-ace8-a2acbb04dea6",
+    "rule": "Passez l’objet sans les mains.",
+    "text": "Plus facile parce que au sol",
+    "team": "4",
+    "passes": 42
+  },
+  {
+    "id": "4cb55bc4-7131-48ac-9a86-8ad70a0d56c1",
+    "rule": "Avant de passer l’objet, apprenez à l’autre quelque chose sur vous.",
+    "text": "Vous avez oublié de compter, réfléchir",
+    "team": "1",
+    "passes": 3
+  },
+  {
+    "id": "2c2176e1-1ceb-4b7e-97e7-b74bf5b62cb9",
+    "rule": "Avant de passer l’objet, apprenez à l’autre quelque chose sur vous.",
+    "text": "Repenser au compte",
+    "team": "2",
+    "passes": 8
+  },
+  {
+    "id": "9d7e847b-596b-4110-a8ec-d2bee1c44993",
+    "rule": "Avant de passer l’objet, apprenez à l’autre quelque chose sur vous.",
+    "text": "Difficulté à compter, stratégie complexe",
+    "team": "3",
+    "passes": 6
+  },
+  {
+    "id": "90906c91-de26-49ec-bdc2-5ef59b5f990d",
+    "rule": "Avant de passer l’objet, apprenez à l’autre quelque chose sur vous.",
+    "text": "Difficile compter, bug mental",
+    "team": "4",
+    "passes": 7
+  },
+  {
+    "id": "633710ed-cb16-46b8-96e7-104569e3ae73",
+    "rule": "Passez l’objet dos à dos.",
+    "text": "Échec total",
+    "team": "1",
+    "passes": 1
+  },
+  {
+    "id": "8ce97e3d-9142-446f-91d7-d2375f9a8675",
+    "rule": "Passez l’objet dos à dos.",
+    "text": "Très proche, plus facile",
+    "team": "2",
+    "passes": 5
+  },
+  {
+    "id": "a69088e9-ffe4-4f99-9f49-948d965b5c66",
+    "rule": "Passez l’objet dos à dos.",
+    "text": "Objet pratique, chorégraphique",
+    "team": "3",
+    "passes": 24
+  },
+  {
+    "id": "b35f6b1a-cefc-497b-8262-995347c3d7da",
+    "rule": "Passez l’objet dos à dos.",
+    "text": "Au sol, de dos, petite surprise",
+    "team": "4",
+    "passes": 23
+  },
+  {
+    "id": "a4bc860b-19e5-4973-987f-355b5421d8d3",
+    "rule": "Toute la classe : donnez l’objet à quelqu’un du groupe sans objet. Jamais deux fois à la même personne.",
+    "text": "Désorganisation, règles trop complexes - flous, penser aux règles pendant le jeu - plus fun - plus de chaos - objet par terre? quoi faire?",
+    "team": "5",
+    "passes": 100
+  },
+  {
+    "id": "e796a4a3-a936-404d-8ae0-e60573fb3441",
+    "rule": "Faites deviner un nombre de 1 à 100. Répondez « plus » ou « moins ».",
+    "text": "Expressif, observation de l'autre",
+    "team": "1",
+    "passes": 1
+  },
+  {
+    "id": "e52bb861-9b09-4816-886b-94a904fba19f",
+    "rule": "Faites deviner un nombre de 1 à 100. Répondez « plus » ou « moins ».",
+    "text": "développement d'une stratégie",
+    "team": "2",
+    "passes": 2
+  },
+  {
+    "id": "74e4b8b4-e574-4343-a280-829935e0a6f0",
+    "rule": "Faites deviner un nombre de 1 à 100. Répondez « plus » ou « moins ».",
+    "text": "Concentration, utilisation d'expression faciale comme indice",
+    "team": "3",
+    "passes": 3
+  },
+  {
+    "id": "e24de07d-ddd4-497c-830b-aa9df7ccc38c",
+    "rule": "Faites deviner un nombre de 1 à 100. Répondez « plus » ou « moins ».",
+    "text": "Oublie des règles, ralentissement",
+    "team": "4",
+    "passes": 3
+  },
+  {
+    "id": "8175326b-b299-497a-a405-0b35947237e1",
+    "rule": "L’autre imite votre geste avant de recevoir l’objet.",
+    "text": "Compter après, drôle",
+    "team": "1",
+    "passes": 5
+  },
+  {
+    "id": "e1c94bf4-1ae3-4645-b079-4ac5fc6aab0d",
+    "rule": "L’autre imite votre geste avant de recevoir l’objet.",
+    "text": "Coordination, immiter, choisir, compter...",
+    "team": "2",
+    "passes": 5
+  },
+  {
+    "id": "35a2f2a8-aad2-4f6c-881d-ab82eb294584",
+    "rule": "L’autre imite votre geste avant de recevoir l’objet.",
+    "text": "Difficile de compter, laisser aller, rire",
+    "team": "3",
+    "passes": 6
+  },
+  {
+    "id": "766fe6df-5e51-4800-ad39-c4fa87307076",
+    "rule": "L’autre imite votre geste avant de recevoir l’objet.",
+    "text": "Perturbant, complexe, rapidité",
+    "team": "4",
+    "passes": 9
+  }
+]

@@ -5,8 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cours 3 — Délais et boucles</title>
   <link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Jacquarda+Bastarda+9&family=Jacquarda+Bastarda+9+Charted&family=Noto+Sans+JP:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Effet liquide réservé à la version textToPoints. -->
+  <style>
+    main:has(canvas.liquide) { background: red; }
+    canvas.liquide { filter: url(#liquide); }
+  </style>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="liquide" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="flou" />
+        <feColorMatrix in="flou" type="matrix" values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0 0 0 20 -6" result="fusion" />
+        <feComposite in="SourceGraphic" in2="fusion" operator="over" />
+      </filter>
+    </defs>
+  </svg>
   <script src="js/p5.min.js"></script>
   <script src="js/matter.min.js"></script>
   <script src="js/main.js"></script>
