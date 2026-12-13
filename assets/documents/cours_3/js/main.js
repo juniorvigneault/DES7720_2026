@@ -10,37 +10,43 @@
 
 let font;
 let points;
-
+let bille;
 let ellipseSize;
 
 async function setup() {
- createCanvas(640, 640).addClass("liquide");
- 
-   font = await loadFont("./assets/fonts/JacquardaBastarda9-Regular.ttf");
+  createCanvas(640, 640).addClass("liquide");
+
+  await loadImages();
 
   textSize(100);
-  textFont("Jacquarda Bastarda 9");
+  textFont(font);
   textAlign(CENTER, CENTER);
-  fill(0);
-   points = font.textToPoints('Hello World', width/2, height/2, {sampleFactor:0.1});
-   console.log(points)
-};
+  imageMode(CENTER);
+
+  points = font.textToPoints(
+    "BONJOUR",
+    width / 2,
+    height / 2,
+    { sampleFactor: 0.098 }
+  );
+}
 
 function draw() {
+  clear();
 
-clear();
-//  text("Hello World", width / 2, height / 2);
+  for (let p of points) {
+    let d = dist(mouseX, mouseY, p.x, p.y);
 
-for (let p of points){
-  let d = dist(mouseX, mouseY, p.x,p.y);
-  ellipseSize = map(d,0,100, 3, 10);
-  ellipse(p.x, p.y, ellipseSize);
-};
+    ellipseSize = map(d, 0, 100, 7, 7, true);
 
-};
+    image(bille, p.x, p.y, ellipseSize, ellipseSize);
+  }
+}
 
-
-
+async function loadImages() {
+  font = await loadFont("./assets/fonts/JacquardaBastarda9-Regular.ttf");
+  bille = await loadImage("./assets/perle.png");
+}
 
 // textToPoints()
 // 8. Télécharger la police depuis Google Fonts et placer le fichier .ttf dans assets/fonts.

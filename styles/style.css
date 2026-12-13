@@ -92,19 +92,6 @@ li {
   color: blue;
 }
 
-.image-survol {
-  position: fixed;
-  margin: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.image-survol img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
 .copier-courriel {
   font: inherit;
   color: blue;
@@ -127,20 +114,10 @@ li {
   background: white;
 }
 
-.image-survol figcaption, small[role="status"] {
+small[role="status"] {
   font-size: 11px;
   text-align: left;
   color: rgb(153, 153, 153);
-}
-
-/* Le crédit reste dans le coin de la fenêtre pendant le survol. */
-.image-survol figcaption {
-  position: fixed;
-  right: 10px;
-  bottom: 10px;
-  max-width: calc(100% - 20px);
-  text-align: right;
-  background: white;
 }
 
 /* Sur un petit écran, les éléments se placent l'un sous l'autre. */

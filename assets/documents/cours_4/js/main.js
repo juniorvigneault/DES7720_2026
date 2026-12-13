@@ -74,7 +74,6 @@ function fin() {
 // qui s'exécute une fois à chaque clic de souris.
 
 function mousePressed() {
-
   // 8. Si nous sommes au début de l'histoire,
   // changer la valeur de state pour passer au milieu.
   // Tester cette première transition.
