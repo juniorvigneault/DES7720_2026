@@ -120,6 +120,10 @@ small[role="status"] {
   color: rgb(153, 153, 153);
 }
 
+#lienRose {
+  color: rgb(0, 224, 23);
+}
+
 /* Sur un petit écran, les éléments se placent l'un sous l'autre. */
 @media (max-width: 700px) {
   body {
